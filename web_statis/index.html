@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klasifikasi Elemen Arsitektur</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Klasifikasi Elemen Arsitektur</h1>
+  <p>Unggah foto <b>close-up satu elemen</b> bangunan. Bisa banyak foto sekaligus.</p>
+  <label id="drop">Seret foto ke sini atau klik untuk memilih
+    <input id="input" type="file" accept="image/*" multiple hidden></label>
+  <div class="bar">
+    <select id="filter" aria-label="Filter elemen"><option value="">Semua elemen</option></select>
+    <button id="csv" disabled>Unduh CSV</button>
+    <span id="status" role="status"></span>
+  </div>
+  <div id="galeri"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
