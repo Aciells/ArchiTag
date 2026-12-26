@@ -1,0 +1,26 @@
+[project]
+name = "klasifikasi-elemen-arsitektur"
+version = "1.0.0"
+description = "Klasifikasi elemen arsitektur dengan MobileNetV2 dan ResNet50"
+requires-python = "==3.11.*"
+dependencies = [
+    "torch>=2.14",
+    "torchvision>=0.29",
+    "pandas",
+    "scikit-learn",
+    "matplotlib",
+    "joblib",
+    "pillow",
+    "ipykernel",
+    "flask",
+    "onnx",
+    "onnxscript",
+]
+
+[tool.pdm]
+distribution = false
+
+[[tool.pdm.source]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu126"
+include_packages = ["torch", "torchvision"]
