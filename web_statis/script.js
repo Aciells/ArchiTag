@@ -34,7 +34,7 @@ async function proses() {
   if (sibuk || !files.length) return;
   sibuk = true; hasil = []; $("galeri").replaceChildren();
   $("input").disabled = $("csv").disabled = true;
-  const model = "mobilenetv2";
+  const model = "restnet50";
   for (const [n, file] of files.entries()) {
     $("status").textContent = `Memproses ${n + 1} dari ${files.length}`;
     const kartu = document.createElement("article"), img = new Image(), isi = document.createElement("div");

@@ -7,8 +7,8 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent / "notebooks"))
 from umum import ROOT, buat_model
 
-ck = torch.load(ROOT / "models/mobilenetv2.pt", map_location="cpu")
-model = buat_model("mobilenetv2", len(ck["kelas"]), pretrained=False).cpu()
+ck = torch.load(ROOT / "models/resnet50.pt", map_location="cpu")
+model = buat_model("resnet50", len(ck["kelas"]), pretrained=False).cpu()
 model.load_state_dict(ck["state"])
 model = torch.nn.Sequential(model, torch.nn.Softmax(dim=1)).eval()
 keluar = ROOT / "web_statis"
