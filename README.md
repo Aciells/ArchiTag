@@ -25,7 +25,7 @@ Keduanya memakai bobot awal ImageNet, input 224×224, augmentasi (flip, rotasi, 
 | MobileNetV2 | 93,0% | 92,4% | 9,2 MB |
 | ResNet50 | 96,0% | 95,8% | 94,5 MB |
 
-ResNet50 lebih akurat sekitar 3 poin. MobileNetV2 sekitar sepersepuluh ukurannya, sehingga dipakai untuk demo online. Pada ResNet50, fine-tuning menaikkan macro F1 validasi; pada MobileNetV2 tidak melampaui hasil tahap pertama.
+ResNet50 lebih akurat sekitar 3 poin. MobileNetV2 sekitar sepersepuluh ukurannya, tetapi demo online memakai ResNet50 karena paling akurat. Konsekuensinya, pemuatan pertama mengunduh model sekitar 94 MB. Pada ResNet50, fine-tuning menaikkan macro F1 validasi; pada MobileNetV2 tidak melampaui hasil tahap pertama.
 
 | MobileNetV2 | ResNet50 |
 |---|---|
@@ -48,7 +48,7 @@ Atau dengan pip:
 Buka http://127.0.0.1:5000 (Flask, ResNet50).
 
 Melatih ulang: taruh dataset di `data/archive.zip`, lalu jalankan notebook 01 sampai 04.
-Versi statis: `python ekspor_onnx.py`, isinya di folder `web_statis` (model berjalan di browser dengan ONNX Runtime Web).
+Versi statis: `python ekspor_onnx.py` mengubah ResNet50 ke ONNX di folder `web_statis`. Model berjalan di browser dengan ONNX Runtime Web, tanpa server Python.
 
 ## Keterbatasan
 - Hanya mengenali elemen, bukan nama gedung. Foto di luar 13 kelas tetap diberi salah satu label.
